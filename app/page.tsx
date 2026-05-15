@@ -6,497 +6,682 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
+  BadgeCheck,
   BarChart3,
+  BriefcaseBusiness,
+  Building2,
   CheckCircle2,
+  Code2,
   ExternalLink,
+  Gem,
+  HelpCircle,
+  MessageCircle,
+  Quote,
   ShieldCheck,
   Sparkles,
+  Star,
   X,
-  Zap,
-  Gem,
-  Globe2,
-  Layers3,
-  BadgeCheck,
 } from "lucide-react";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const websiteCards = [
+type BrandCard = {
+  id: number;
+  title: string;
+  category: string;
+  image: string;
+  url: string;
+  shortText: string;
+  modalTitle: string;
+  modalDescription: string;
+};
+
+const brandCards: BrandCard[] = [
   {
     id: 1,
-    title: "Business Website",
+    title: "Uroojj Fragrance",
+    category: "Fragrance Brand",
     image: "/website-one.webp",
     url: "https://uroojj.com/",
     shortText:
-      "Explore our premium business website work with clean structure, professional design, and strong user experience.",
-    modalTitle: "Premium Business Website",
+      "A fragrance and perfume brand focused on elegant scents, premium presentation, and memorable customer experience.",
+    modalTitle: "Uroojj Fragrance",
     modalDescription:
-      "This website represents a clean, modern, and professional business presence. It includes strong sections, clear service presentation, responsive design, and a premium layout to help visitors understand the brand quickly.",
+      "Uroojj Fragrance is one of the active brands under Al Hamdan Enterprises. It focuses on quality perfumes, elegant branding, premium product presentation, and a refined customer experience for fragrance lovers.",
   },
   {
     id: 2,
-    title: "Digital Experience",
+    title: "Digital Services",
+    category: "Software House / Digital Agency",
     image: "/website-two.jpg",
-    url: "https://uroojj.com/",
+    url: "/contact",
     shortText:
-      "Visit our digital experience showcase and see how we create elegant, trusted, and conversion-focused websites.",
-    modalTitle: "Modern Digital Experience",
+      "A digital agency providing websites, branding, social media creatives, and business-focused online solutions.",
+    modalTitle: "Digital Services",
     modalDescription:
-      "This website is designed to create trust, improve user experience, and present services in a professional way. It is perfect for businesses that want a strong and polished online identity.",
+      "Digital Services is the technology and creative business under Al Hamdan Enterprises. It provides websites, branding, social media creatives, digital presence improvements, and modern online solutions for growing businesses.",
   },
 ];
 
 const stats = [
-  ["120+", "Projects"],
-  ["98%", "Success Rate"],
-  ["24/7", "Support"],
-];
-
-const services = [
   {
-    number: "01",
-    title: "Website Design",
-    text: "Modern homepage, inner pages, responsive sections, and premium UI that builds trust.",
+    number: "2",
+    label: "Active Brands",
   },
   {
-    number: "02",
-    title: "Development",
-    text: "Fast and clean Next.js development with Tailwind CSS and responsive layouts.",
+    number: "250+",
+    label: "Projects Delivered",
   },
   {
-    number: "03",
-    title: "Optimization",
-    text: "Better structure, smooth user experience, and optimized pages for business presentation.",
+    number: "24/7",
+    label: "Business Support",
   },
 ];
 
-const highlights = [
+const features = [
   {
-    icon: <CheckCircle2 size={24} />,
-    title: "Clean Design",
-    text: "Premium layouts with strong spacing, modern typography, and professional visuals.",
+    icon: <ShieldCheck size={24} />,
+    title: "Trusted Parent Company",
+    text: "Managing multiple ventures with a professional structure and long-term business vision.",
   },
   {
-    icon: <Zap size={24} />,
-    title: "Fast Performance",
-    text: "Optimized structure for smooth browsing, better loading speed, and strong UX.",
+    icon: <BriefcaseBusiness size={24} />,
+    title: "Multiple Business Areas",
+    text: "Operating across fragrance, technology, creative services, and business-focused digital solutions.",
+  },
+  {
+    icon: <BadgeCheck size={24} />,
+    title: "Quality Focused",
+    text: "Every brand is developed with quality, clear presentation, and customer trust in mind.",
+  },
+  {
+    icon: <BarChart3 size={24} />,
+    title: "Growth Driven",
+    text: "We build businesses with scalable systems, strong branding, and future-focused planning.",
+  },
+];
+
+const whyChoose = [
+  {
+    number: "98%",
+    title: "Client Satisfaction",
+    text: "We focus on service quality, professional communication, and long-term relationships.",
+  },
+  {
+    number: "250+",
+    title: "Projects Completed",
+    text: "Experience across different business categories, digital solutions, and corporate needs.",
+  },
+  {
+    number: "40+",
+    title: "Business Partners",
+    text: "A growing network that supports better opportunities, execution, and collaboration.",
+  },
+  {
+    number: "24h",
+    title: "Quick Response",
+    text: "Professional guidance whenever your business needs support or project direction.",
+  },
+];
+
+const reviews = [
+  {
+    name: "Ahmed Khan",
+    role: "Managing Director",
+    quote:
+      "Al Hamdan Enterprises provided a professional and clear business solution. Their team understood our goals and delivered exactly what we needed.",
+  },
+  {
+    name: "Sara Malik",
+    role: "Business Owner",
+    quote:
+      "The communication was smooth, the layout was modern, and the overall experience was very professional.",
+  },
+  {
+    name: "Usman Ali",
+    role: "Operations Head",
+    quote:
+      "Their planning and support helped us improve our operations. We appreciate their honest approach and quality service.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What is Al Hamdan Enterprises?",
+    answer:
+      "Al Hamdan Enterprises is a parent company that manages and grows multiple businesses under one professional identity.",
+  },
+  {
+    question: "Which businesses are currently active?",
+    answer:
+      "Currently, Al Hamdan Enterprises has two active businesses: Uroojj Fragrance and Digital Services.",
+  },
+  {
+    question: "What is Uroojj Fragrance?",
+    answer:
+      "Uroojj Fragrance is a perfume and fragrance brand focused on quality scents, premium branding, and elegant customer experience.",
+  },
+  {
+    question: "What does Digital Services include?",
+    answer:
+      "Digital Services includes website design, development, branding, social media creatives, and online business support.",
   },
 ];
 
 export default function Home() {
-  type WebsiteCard = {
-    id: number;
-    title: string;
-    image: string;
-    url: string;
-    shortText: string;
-    modalTitle: string;
-    modalDescription: string;
-  };
+  const [selectedBrand, setSelectedBrand] = useState<BrandCard | null>(null);
+  const [activeFaq, setActiveFaq] = useState(0);
 
-  const [selectedWebsite, setSelectedWebsite] = useState<WebsiteCard | null>(
-    null
-  );
   return (
-    <main className="min-h-screen overflow-hidden bg-black text-white">
-      {/* Background */}
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute left-[-180px] top-[-180px] h-[520px] w-[520px] rounded-full bg-white/10 blur-[160px]" />
-        <div className="absolute right-[-180px] top-[360px] h-[520px] w-[520px] rounded-full bg-white/5 blur-[170px]" />
-        <div className="absolute bottom-[-200px] left-[35%] h-[430px] w-[430px] rounded-full bg-white/5 blur-[150px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:75px_75px] opacity-20" />
-      </div>
-
+    <main className="min-h-screen overflow-hidden bg-[#f7f7f4] text-[#161616]">
       <Header />
 
       {/* Hero */}
-      <section className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 md:grid-cols-2 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-white/75 backdrop-blur-xl">
-            <Sparkles size={16} />
-            Premium Business Website
-          </div>
+      <section className="relative min-h-screen overflow-hidden bg-black px-6 pb-20 pt-36 text-white md:pt-40">
+        <div className="absolute inset-0">
+          <Image
+            src="/hero-business.jpeg"
+            alt="Al Hamdan Enterprises corporate business"
+            fill
+            priority
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(0,0,0,0.88),rgba(0,0,0,0.52))]" />
+          <div className="absolute right-[-180px] top-20 h-[560px] w-[560px] rounded-full bg-white/10 blur-[140px]" />
+          <div className="absolute bottom-[-140px] left-[-120px] h-[460px] w-[460px] rounded-full bg-[#e9ff9b]/10 blur-[130px]" />
+        </div>
 
-          <h1 className="text-5xl font-black leading-tight tracking-tight md:text-7xl">
-            Build a powerful digital identity for your business.
-          </h1>
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-[1.05fr_0.95fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-extrabold text-white/90 backdrop-blur-xl">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#e9ff9b] shadow-[0_0_0_6px_rgba(233,255,155,0.15)]" />
+              Parent Company • Multiple Business Ventures
+            </div>
 
-          <p className="mt-7 max-w-xl text-lg leading-8 text-white/60">
-            Al Hamdan Enterprize designs and develops clean, fast, modern, and
-            conversion-focused websites that help companies look trusted,
-            professional, and ready for growth.
-          </p>
+            <h1 className="max-w-5xl text-5xl font-black leading-[0.96] tracking-[-0.06em] md:text-7xl lg:text-8xl">
+              Building brands that create real business value.
+            </h1>
 
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 font-black text-black shadow-2xl shadow-white/10 transition duration-300 hover:-translate-y-1 hover:bg-transparent hover:text-white"
-            >
-              Start Project
-              <ArrowRight
-                size={18}
-                className="transition group-hover:translate-x-1"
-              />
-            </Link>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75">
+              Al Hamdan Enterprises is a parent company managing multiple
+              growing businesses under one trusted name. Our active brands
+              include Uroojj Fragrance and Digital Services, each built with
+              quality, creativity, and long-term business vision.
+            </p>
 
-            <Link
-              href="/about"
-              className="rounded-full border border-white/15 bg-white/[0.04] px-8 py-4 font-black text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
-            >
-              Learn More
-            </Link>
-          </div>
-
-          <div className="mt-12 grid max-w-xl grid-cols-3 gap-4">
-            {stats.map(([number, label]) => (
-              <div
-                key={label}
-                className="rounded-3xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-xl transition hover:border-white/25 hover:bg-white/[0.08]"
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a
+                href="#brands"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-black text-black shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:bg-[#e9ff9b]"
               >
-                <h3 className="text-3xl font-black text-white">{number}</h3>
-                <p className="mt-1 text-sm text-white/45">{label}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+                Explore Our Brands
+                <ArrowRight
+                  size={18}
+                  className="transition group-hover:translate-x-1"
+                />
+              </a>
 
-        {/* Hero Image Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 35 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative"
-        >
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-white/10 blur-3xl" />
+              <a
+                href="https://wa.me/923000000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-8 py-4 font-black text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
+              >
+                Work With Us
+                <MessageCircle size={18} />
+              </a>
+            </div>
+          </motion.div>
 
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] p-4 shadow-2xl shadow-white/5 backdrop-blur-xl">
-            <div className="relative h-[530px] overflow-hidden rounded-[2rem]">
-              <Image
-                src="/hero-business.jpeg"
-                alt="Al Hamdan Enterprize business website"
-                fill
-                className="object-cover grayscale"
-                priority
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
-
-              <div className="absolute left-6 top-6 rounded-full border border-white/15 bg-black/40 px-4 py-2 text-sm font-black text-white backdrop-blur-xl">
-                Luxury Web Presence
-              </div>
-
-              <div className="absolute bottom-0 left-0 right-0 p-7">
-                <h2 className="text-4xl font-black">Growth Overview</h2>
-
-                <p className="mt-3 max-w-md text-sm leading-6 text-white/60">
-                  Premium design, clean development, and business-focused
-                  layouts for serious companies.
-                </p>
-
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-xl">
-                    <BarChart3 className="mb-3 text-white" />
-                    <p className="text-sm text-white/60">Monthly Growth</p>
-                    <h3 className="mt-2 text-3xl font-black text-white">
-                      +240%
-                    </h3>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-xl">
-                    <ShieldCheck className="mb-3 text-white" />
-                    <p className="text-sm text-white/60">Security Level</p>
-                    <h3 className="mt-2 text-3xl font-black text-white">
-                      Strong
-                    </h3>
-                  </div>
-                </div>
+          <motion.div
+            initial={{ opacity: 0, y: 35, rotate: 2 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ duration: 0.8 }}
+            className="relative"
+          >
+            <div className="relative rounded-[34px] border border-white/15 bg-white/10 p-4 shadow-2xl shadow-black/30 backdrop-blur-xl">
+              <div className="relative h-[430px] overflow-hidden rounded-[26px] md:h-[520px]">
+                <Image
+                  src="/hero-business.jpg"
+                  alt="Corporate team meeting"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
               </div>
             </div>
-          </div>
-        </motion.div>
-      </section>
 
-      {/* Premium Strip */}
-      <section className="mx-auto max-w-7xl px-6 pb-10">
-        <div className="grid gap-5 rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl md:grid-cols-3">
-          <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/40 p-5">
-            <Gem className="text-white" size={30} />
-            <div>
-              <h3 className="font-black">Luxury UI</h3>
-              <p className="text-sm text-white/45">Premium visual direction</p>
+            <div className="absolute bottom-8 left-[-24px] rounded-[24px] bg-white p-5 text-black shadow-2xl shadow-black/25">
+              <strong className="block text-4xl font-black">12+</strong>
+              <span className="text-sm font-extrabold text-black/55">
+                Years Experience
+              </span>
             </div>
-          </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/40 p-5">
-            <Globe2 className="text-white" size={30} />
-            <div>
-              <h3 className="font-black">Business Ready</h3>
-              <p className="text-sm text-white/45">Made for serious brands</p>
+            <div className="absolute right-[-22px] top-12 rounded-[24px] bg-white p-5 text-black shadow-2xl shadow-black/25">
+              <strong className="block text-4xl font-black">250+</strong>
+              <span className="text-sm font-extrabold text-black/55">
+                Projects Delivered
+              </span>
             </div>
-          </div>
-
-          <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/40 p-5">
-            <Layers3 className="text-white" size={30} />
-            <div>
-              <h3 className="font-black">Clean Structure</h3>
-              <p className="text-sm text-white/45">Clear sections and layout</p>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* About Preview */}
-      <section className="mx-auto max-w-7xl px-6 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid gap-12 rounded-[2.5rem] border border-white/10 bg-white/[0.05] p-8 backdrop-blur-xl md:grid-cols-[0.9fr_1.1fr] md:p-12"
-        >
-          <div>
-            <p className="mb-4 text-sm font-black uppercase tracking-[0.3em] text-white/45">
+      {/* Stats Strip */}
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid gap-5 rounded-[34px] border border-black/10 bg-white p-5 shadow-xl shadow-black/5 md:grid-cols-3">
+          {stats.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-[26px] border border-black/10 bg-[#f7f7f4] p-7"
+            >
+              <h3 className="text-5xl font-black tracking-[-0.04em]">
+                {item.number}
+              </h3>
+              <p className="mt-2 text-sm font-extrabold uppercase tracking-wide text-black/50">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="mx-auto max-w-7xl px-6 py-20">
+        <div className="grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr]">
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="relative"
+          >
+            <div className="absolute inset-[28px_-18px_-18px_28px] rounded-[28px] border-2 border-black" />
+            <div className="relative h-[520px] overflow-hidden rounded-[28px] shadow-2xl shadow-black/10">
+              <Image
+                src="/about1.jpg"
+                alt="Business planning meeting"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-black/50">
+              <span className="h-2 w-2 rounded-full bg-black" />
               About Company
             </p>
 
-            <h2 className="text-4xl font-black leading-tight md:text-5xl">
-              We create websites that help businesses grow online.
+            <h2 className="max-w-3xl text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              Built for businesses that value trust, quality, and long-term
+              growth.
             </h2>
-          </div>
 
-          <div>
-            <p className="text-lg leading-8 text-white/60">
-              Al Hamdan Enterprize focuses on building modern, responsive, and
-              business-focused websites. We keep the design clean, the content
-              clear, and the user journey simple so visitors can quickly
-              understand your company and contact you.
+            <p className="mt-7 text-lg leading-8 text-black/60">
+              Al Hamdan Enterprises is a corporate parent company focused on
+              dependable business execution, modern brand development, and
+              professional growth. We manage active ventures in fragrance and
+              digital services with one clear vision: build brands that last.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {highlights.map((item) => (
+              {features.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-white/10 bg-black/60 p-5 transition hover:border-white/25"
+                  className="rounded-[24px] border border-black/10 bg-white p-5 shadow-xl shadow-black/5 transition hover:-translate-y-1 hover:shadow-black/10"
                 >
-                  <div className="mb-3 text-white">{item.icon}</div>
-                  <h4 className="mb-2 text-lg font-black text-white">
-                    {item.title}
-                  </h4>
-                  <p className="text-sm leading-6 text-white/45">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-black text-white">
+                    {item.icon}
+                  </div>
+
+                  <h3 className="mb-2 font-black">{item.title}</h3>
+                  <p className="text-sm leading-6 text-black/55">
                     {item.text}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Services */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="mb-12 text-center">
-          <p className="mb-4 text-sm font-black uppercase tracking-[0.3em] text-white/45">
-            What We Provide
+      {/* Brands */}
+      <section
+        id="brands"
+        className="relative overflow-hidden bg-[#f7f7f4] px-6 py-24"
+      >
+        <div className="absolute left-[-160px] top-20 h-80 w-80 rounded-full bg-black/5 blur-[100px]" />
+        <div className="absolute bottom-20 right-[-160px] h-80 w-80 rounded-full bg-black/5 blur-[100px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-black/50">
+              <span className="h-2 w-2 rounded-full bg-black" />
+              Our Brands
+            </p>
+
+            <h2 className="text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              Two active businesses, one trusted parent company.
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-black/60">
+              Al Hamdan Enterprises manages and grows businesses in different
+              industries with a focus on quality, brand identity, customer
+              trust, and long-term success.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {brandCards.map((brand) => (
+              <motion.button
+                key={brand.id}
+                onClick={() => setSelectedBrand(brand)}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="group relative min-h-[620px] overflow-hidden rounded-[34px] border border-black/10 text-left shadow-2xl shadow-black/10 transition duration-500 hover:-translate-y-3 hover:shadow-black/20"
+              >
+                <Image
+                  src={brand.image}
+                  alt={brand.title}
+                  fill
+                  className="object-cover transition duration-700 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
+
+                <div className="absolute inset-x-0 bottom-0 p-8 text-white md:p-10">
+                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-black shadow-xl shadow-black/20">
+                    {brand.id === 1 ? <Sparkles size={30} /> : <Code2 size={30} />}
+                  </div>
+
+                  <p className="mb-3 text-xs font-black uppercase tracking-[0.25em] text-white/60">
+                    {brand.category}
+                  </p>
+
+                  <h3 className="text-4xl font-black leading-none tracking-[-0.04em] md:text-5xl">
+                    {brand.title}
+                  </h3>
+
+                  <p className="mt-5 max-w-xl text-base leading-7 text-white/72">
+                    {brand.shortText}
+                  </p>
+
+                  <span className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-black text-black transition group-hover:bg-[#e9ff9b]">
+                    View Details
+                    <ExternalLink size={17} />
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose */}
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-black/50">
+            <span className="h-2 w-2 rounded-full bg-black" />
+            Why Choose Us
           </p>
 
-          <h2 className="text-4xl font-black md:text-5xl">
-            Premium website solutions
+          <h2 className="text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+            Professional work, clear process, and measurable results.
           </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-white/55">
-            Everything your business website needs to look premium, trusted, and
-            professional.
-          </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {services.map((service) => (
+        <div className="grid gap-5 md:grid-cols-4">
+          {whyChoose.map((item) => (
             <motion.div
-              key={service.title}
+              key={item.title}
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="group rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.08]"
+              className="rounded-[28px] border border-black/10 bg-white p-7 shadow-xl shadow-black/5 transition hover:-translate-y-2 hover:shadow-black/10"
             >
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl font-black text-black">
-                {service.number}
-              </div>
+              <strong className="block text-5xl font-black tracking-[-0.05em]">
+                {item.number}
+              </strong>
 
-              <h3 className="mb-4 text-2xl font-black text-white">
-                {service.title}
-              </h3>
+              <h3 className="mt-5 text-xl font-black">{item.title}</h3>
 
-              <p className="leading-7 text-white/55">{service.text}</p>
+              <p className="mt-3 text-sm leading-7 text-black/55">
+                {item.text}
+              </p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Website Cards */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="mb-12 text-center">
-          <p className="mb-4 text-sm font-black uppercase tracking-[0.3em] text-white/45">
-            Our Websites
-          </p>
+      {/* Reviews */}
+      <section id="reviews" className="bg-white px-6 py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-black/50">
+              <span className="h-2 w-2 rounded-full bg-black" />
+              Reviews
+            </p>
 
-          <h2 className="text-4xl font-black md:text-5xl">
-            Visit our websites
-          </h2>
+            <h2 className="text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              What clients say about our work.
+            </h2>
+          </div>
 
-          <p className="mx-auto mt-5 max-w-2xl text-white/55">
-            Click any card to open a premium popup with details and website
-            redirect button.
-          </p>
-        </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {reviews.map((item) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="rounded-[30px] border border-black/10 bg-[#f7f7f4] p-8"
+              >
+                <Quote className="mb-6 text-black" size={34} />
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {websiteCards.map((site) => (
-            <motion.button
-              key={site.id}
-              onClick={() => setSelectedWebsite(site)}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="group relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.05] p-4 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.08]"
-            >
-              <div className="relative h-72 overflow-hidden rounded-[2rem]">
-                <Image
-                  src={site.image}
-                  alt={site.title}
-                  fill
-                  className="object-cover grayscale transition duration-700 group-hover:scale-110 group-hover:grayscale-0"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
-
-                <div className="absolute left-5 top-5 rounded-full border border-white/15 bg-white px-4 py-2 text-sm font-black text-black">
-                  0{site.id}
-                </div>
-              </div>
-
-              <div className="p-4">
-                <h3 className="mb-4 text-3xl font-black text-white">
-                  {site.title}
-                </h3>
-
-                <p className="mb-7 leading-7 text-white/55">
-                  {site.shortText}
+                <p className="text-lg leading-8 text-black/70">
+                  “{item.quote}”
                 </p>
 
-                <span className="inline-flex items-center gap-2 font-black text-white">
-                  Visit Our Website
-                  <ExternalLink size={18} />
-                </span>
-              </div>
-            </motion.button>
-          ))}
+                <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-5">
+                  <div>
+                    <h3 className="font-black">{item.name}</h3>
+                    <p className="text-sm font-semibold text-black/50">
+                      {item.role}
+                    </p>
+                  </div>
+
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        size={16}
+                        className="fill-black text-black"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white p-8 text-black md:p-12">
-          <div className="absolute right-[-80px] top-[-80px] h-60 w-60 rounded-full bg-black/10 blur-3xl" />
-          <div className="absolute bottom-[-100px] left-[-80px] h-60 w-60 rounded-full bg-black/10 blur-3xl" />
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-7xl px-6 py-24">
+        <div className="grid gap-14 md:grid-cols-[0.85fr_1.15fr]">
+          <div className="md:sticky md:top-32 md:h-fit">
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-black/50">
+              <span className="h-2 w-2 rounded-full bg-black" />
+              FAQ&apos;s
+            </p>
 
-          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.04] px-4 py-2 text-sm font-black text-black/70">
-                <BadgeCheck size={16} />
-                Start With Confidence
-              </div>
+            <h2 className="text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              Questions about Al Hamdan Enterprises.
+            </h2>
 
-              <h2 className="max-w-2xl text-4xl font-black leading-tight md:text-5xl">
-                Ready to build a professional website?
-              </h2>
-
-              <p className="mt-4 max-w-xl text-lg font-semibold text-black/65">
-                Contact Al Hamdan Enterprize today and let’s create a modern
-                business website for your brand.
-              </p>
-            </div>
-
-            <Link
-              href="/contact"
-              className="rounded-full border border-black bg-black px-8 py-4 font-black text-white transition duration-300 hover:-translate-y-1 hover:bg-transparent hover:text-black"
-            >
-              Get Started
-            </Link>
+            <p className="mt-5 text-lg leading-8 text-black/60">
+              Here are some common questions about our parent company, active
+              brands, and how people can work with us.
+            </p>
           </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <div
+                key={faq.question}
+                className="overflow-hidden rounded-[24px] border border-black/10 bg-white shadow-lg shadow-black/5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}
+                  className="flex w-full items-center justify-between gap-5 p-6 text-left"
+                >
+                  <span className="text-lg font-black">{faq.question}</span>
+
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black text-xl font-black text-white">
+                    {activeFaq === index ? "−" : "+"}
+                  </span>
+                </button>
+
+                {activeFaq === index && (
+                  <div className="px-6 pb-6">
+                    <p className="leading-7 text-black/60">{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA */}
+      <section className="relative overflow-hidden bg-black px-6 py-24 text-white">
+        <div className="absolute left-[-180px] top-[-120px] h-96 w-96 rounded-full bg-white/10 blur-[120px]" />
+        <div className="absolute bottom-[-160px] right-[-180px] h-96 w-96 rounded-full bg-[#e9ff9b]/10 blur-[120px]" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.25em] text-white/50">
+              <Building2 size={16} />
+              Work With Us
+            </p>
+
+            <h2 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              Let’s discuss your next business move.
+            </h2>
+
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/60">
+              Send your inquiry and our team will contact you with the right
+              business solution for your brand, project, or partnership.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-black text-black transition hover:-translate-y-1 hover:bg-[#e9ff9b]"
+          >
+            Contact Us
+            <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
 
       <Footer />
 
-      {/* Popup Modal */}
+      {/* Brand Popup Modal */}
       <AnimatePresence>
-        {selectedWebsite && (
+        {selectedBrand && (
           <motion.div
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-5 backdrop-blur-xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedWebsite(null)}
+            onClick={() => setSelectedBrand(null)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.88, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.88, y: 40 }}
               transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-white/10 bg-black shadow-2xl shadow-white/10"
+              onClick={(event) => event.stopPropagation()}
+              className="relative w-full max-w-2xl overflow-hidden rounded-[32px] bg-white text-black shadow-2xl shadow-black/30"
             >
               <button
-                onClick={() => setSelectedWebsite(null)}
-                className="absolute right-5 top-5 z-10 rounded-full border border-white/10 bg-black/60 p-3 text-white backdrop-blur-xl transition hover:bg-white hover:text-black"
+                onClick={() => setSelectedBrand(null)}
+                className="absolute right-5 top-5 z-10 rounded-full bg-black/70 p-3 text-white backdrop-blur-xl transition hover:bg-white hover:text-black"
+                aria-label="Close popup"
               >
                 <X size={20} />
               </button>
 
-              <div className="relative h-72">
+              <div className="relative h-80">
                 <Image
-                  src={selectedWebsite.image}
-                  alt={selectedWebsite.title}
+                  src={selectedBrand.image}
+                  alt={selectedBrand.title}
                   fill
-                  className="object-cover grayscale"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+
+                <div className="absolute bottom-6 left-6">
+                  <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-white/65">
+                    {selectedBrand.category}
+                  </p>
+                  <h3 className="text-4xl font-black text-white">
+                    {selectedBrand.title}
+                  </h3>
+                </div>
               </div>
 
               <div className="p-8">
-                <p className="mb-3 text-sm font-black uppercase tracking-[0.25em] text-white/45">
-                  Website Preview
+                <p className="mb-3 text-sm font-black uppercase tracking-[0.25em] text-black/45">
+                  Brand Preview
                 </p>
 
-                <h3 className="text-4xl font-black text-white">
-                  {selectedWebsite.modalTitle}
+                <h3 className="text-4xl font-black">
+                  {selectedBrand.modalTitle}
                 </h3>
 
-                <p className="mt-5 text-base leading-8 text-white/60">
-                  {selectedWebsite.modalDescription}
+                <p className="mt-5 text-base leading-8 text-black/60">
+                  {selectedBrand.modalDescription}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-4">
                   <a
-                    href={selectedWebsite.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-7 py-4 font-black text-black transition hover:-translate-y-1 hover:bg-transparent hover:text-white"
+                    href={selectedBrand.url}
+                    target={
+                      selectedBrand.url.startsWith("http") ? "_blank" : "_self"
+                    }
+                    rel={
+                      selectedBrand.url.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 font-black text-white transition hover:-translate-y-1 hover:bg-[#233136]"
                   >
-                    Visit Our Website
+                    Visit Brand
                     <ExternalLink size={18} />
                   </a>
 
                   <button
-                    onClick={() => setSelectedWebsite(null)}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-7 py-4 font-black text-white transition hover:border-white hover:bg-white hover:text-black"
+                    onClick={() => setSelectedBrand(null)}
+                    className="rounded-full border border-black/10 bg-black/[0.04] px-7 py-4 font-black text-black transition hover:bg-black hover:text-white"
                   >
                     Close
                   </button>
